@@ -48,41 +48,12 @@ SnapSpot은 그 캡처를 읽어서 장소와 기프티콘으로 정리하고, �
 
 ## 구조
 
-```mermaid
-flowchart TB
-    subgraph save["저장할 때"]
-        direction LR
-        read["캡처 읽기<br>ML Kit"] --> mask["개인정보 가리기"] --> gemini(["Gemini API<br>내용 정리"]) --> local(["카카오 로컬 API<br>위치 찾기"])
-    end
-
-    store[("폰 안에 저장<br>장소, 기프티콘")]
-
-    subgraph alert["알릴 때"]
-        direction TB
-        slots["알림 자리 고르기<br>최대 90칸"] --> fence["지오펜스<br>앱 깨우기"] --> walk["걷기 모드<br>걷는 중인지 확인"] --> notify["근처 알림"]
-    end
-
-    subgraph look["둘러볼 때"]
-        direction TB
-        widget["홈 화면 위젯<br>Glance"] --> ui["앱 화면<br>Jetpack Compose"]
-        ui --> map(["카카오맵, TMAP<br>지도와 걷는 길"])
-        ui --> web(["course 웹 페이지<br>QR로 공유한 코스"])
-    end
-
-    save --> store
-    store --> alert
-    store --> look
-
-    classDef default fill:none,stroke:#8B95A1
-    classDef ext fill:none,stroke:#8B95A1,stroke-dasharray:5 4
-    classDef lime fill:#D9F99D,stroke:#84A63A,color:#191F28
-    classDef group fill:#8B95A11A,stroke:#8B95A14D
-    class gemini,local,map,web ext
-    class notify lime
-    class save,alert,look group
-```
-
-점선으로 그린 상자는 외부 서비스예요.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CAU-2026-2-capstone-5-team-8/.github/main/profile/images/architecture-dark.png">
+    <img src="https://raw.githubusercontent.com/CAU-2026-2-capstone-5-team-8/.github/main/profile/images/architecture-light.png" alt="SnapSpot 구조. 캡처를 폰에서 읽고 개인정보를 가린 뒤 필요한 것만 Gemini로 보내고, 카카오 로컬 API로 위치를 찾아 폰에만 저장한다. 저장한 곳에서 알림 자리 90칸을 골라 지오펜스로 등록하고, 지오펜스가 걷기 모드를 깨우면 걷는 중일 때만 알린다. 저장한 내용은 지도, 걷기 코스, 취향 추천, QR 공유, 홈 화면 위젯에서 볼 수 있다.">
+  </picture>
+</p>
 
 따로 운영하는 서버 없이 저장과 알림 판단을 모두 폰에서 해요. 저장한 장소와 기프티콘은 폰 안에만 있고, 외부 서비스는 캡처 내용을 정리하거나 장소와 길을 찾을 때만 불러요.
 
