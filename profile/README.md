@@ -59,14 +59,13 @@ flowchart TB
 
     subgraph alert["알릴 때"]
         direction TB
-        slots["알림 자리 고르기<br>최대 90칸"] --> fence["지오펜스<br>근처에서 앱 깨우기"] --> walk["걷기 모드<br>걷는 중인지 확인"] --> notify["근처 알림"]
+        slots["알림 자리 고르기<br>최대 90칸"] --> fence["지오펜스<br>앱 깨우기"] --> walk["걷기 모드<br>걷는 중인지 확인"] --> notify["근처 알림"]
     end
 
     subgraph look["둘러볼 때"]
         direction TB
         widget["홈 화면 위젯<br>Glance"] --> ui["앱 화면<br>Jetpack Compose"]
-        ui --> map(["카카오맵 SDK<br>지도"])
-        ui --> tmap(["TMAP API<br>걷는 길"])
+        ui --> map(["카카오맵, TMAP<br>지도와 걷는 길"])
         ui --> web(["course 웹 페이지<br>QR로 공유한 코스"])
     end
 
@@ -78,7 +77,7 @@ flowchart TB
     classDef ext fill:none,stroke:#8B95A1,stroke-dasharray:5 4
     classDef lime fill:#D9F99D,stroke:#84A63A,color:#191F28
     classDef group fill:#8B95A11A,stroke:#8B95A14D
-    class gemini,local,map,tmap,web ext
+    class gemini,local,map,web ext
     class notify lime
     class save,alert,look group
 ```
